@@ -1,0 +1,65 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+      <img src="{% static 'img/comercialna_pnghgighres.png' %}" alt="Logo Comercial NA" height="40">
+    </a>
+
+    <!-- Botón solo visible en móviles -->
+    <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="modal" data-bs-target="#navbarModal">
+      <i class="fa-solid fa-bars fa-lg"></i>
+    </button>
+
+    <!-- Menú normal visible solo en escritorio -->
+    <div class="d-none d-lg-flex ms-auto align-items-center">
+      <ul class="navbar-nav align-items-center">
+        {% if request.path == '/' %}
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="#inicio">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="#quienes-somos">QUIÉNES SOMOS</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="{% url 'productos' %}">PRODUCTOS</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="#contacto">CONTACTO</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="{% url 'home' %}#inicio">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="{% url 'home' %}#quienes-somos">QUIÉNES SOMOS</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="{% url 'productos' %}">PRODUCTOS</a></li>
+          <li class="nav-item"><a class="nav-link text-white fw-semibold mx-2" href="{% url 'home' %}#contacto">CONTACTO</a></li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="btn text-white fw-bold ms-3 px-3 py-2 catalogo-btn" href="#">CATÁLOGO</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Modal para móvil -->
+<div class="modal slide-down show-from-top" id="navbarModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog custom-navbar-modal">
+    <div class="modal-content bg-rojo text-white position-relative">
+
+      <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+
+      <div class="modal-body d-flex flex-column justify-content-center align-items-center gap-4 text-center py-5">
+        <a class="navbar-brand mb-3" href="{% url 'home' %}">
+          <img src="{% static 'img/comercialna_pnghgighres.png' %}" alt="Logo Comercial NA" height="40">
+        </a>
+
+        {% if request.path == '/' %}
+        <a id="link-inicio-modal" class="text-white fw-bold fs-5" href="#inicio" data-url="#inicio">INICIO</a>
+        <a id="link-quienes-modal" class="text-white fw-bold fs-5" href="#quienes-somos" data-url="#quienes-somos">QUIÉNES SOMOS</a>
+        <a id="link-productos-modal" class="text-white fw-bold fs-5" href="{% url 'productos' %}" data-url="{% url 'productos' %}">PRODUCTOS</a>
+        <a id="link-contacto-modal" class="text-white fw-bold fs-5" href="#contacto" data-url="#contacto">CONTACTO</a>
+      {% else %}
+        <a id="link-inicio-modal" class="text-white fw-bold fs-5" href="{% url 'home' %}#inicio" data-url="{% url 'home' %}#inicio">INICIO</a>
+        <a id="link-quienes-modal" class="text-white fw-bold fs-5" href="{% url 'home' %}#quienes-somos" data-url="{% url 'home' %}#quienes-somos">QUIÉNES SOMOS</a>
+        <a id="link-productos-modal" class="text-white fw-bold fs-5" href="{% url 'productos' %}" data-url="{% url 'productos' %}">PRODUCTOS</a>
+        <a id="link-contacto-modal" class="text-white fw-bold fs-5" href="{% url 'home' %}#contacto" data-url="{% url 'home' %}#contacto">CONTACTO</a>
+      {% endif %}
+      
+
+        <a class="btn catalogo-modal-btn fw-bold px-4 py-2 mt-2" href="#">CATÁLOGO</a>
+      </div>
+
+    </div>
+  </div>
+</div>

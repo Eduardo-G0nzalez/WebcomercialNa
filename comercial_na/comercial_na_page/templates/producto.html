@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{% static 'img/logoPestaña2.png' %}">
+  <title>{{ producto.nombre }} - Comercial NA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="{% static 'css/navbarr.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/foot.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/productodetalle.css' %}" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+  {% include 'comunes/navbar.html' %}
+
+<section class="producto-detalle py-5">
+  <div class="container">
+
+    <!-- ====== Wrapper superior: galería + columna derecha ===== -->
+    <div class="producto-wrapper d-flex flex-column flex-md-row align-items-start gap-4">
+
+      <!-- Miniaturas -->
+      <div class="thumbnails d-none d-md-flex flex-column align-items-center">
+        <img src="{{ producto.imagenPrincipal.url }}" class="img-thumbnail miniatura" alt="Principal" data-full="{{ producto.imagenPrincipal.url }}">
+        {% if producto.imagenSecundaria1 %}
+        <img src="{{ producto.imagenSecundaria1.url }}" class="img-thumbnail miniatura" alt="Miniatura 1" data-full="{{ producto.imagenSecundaria1.url }}">
+        {% endif %}
+        {% if producto.imagenSecundaria2 %}
+        <img src="{{ producto.imagenSecundaria2.url }}" class="img-thumbnail miniatura" alt="Miniatura 2" data-full="{{ producto.imagenSecundaria2.url }}">
+        {% endif %}
+      </div>
+
+      <!-- Imagen principal -->
+      <div class="main-image-wrapper text-center">
+        <h2 class="text-rojo fw-bold d-md-none mb-3">{{ producto.nombre }}</h2>
+        <img id="mainImage" src="{{ producto.imagenPrincipal.url }}" class="img-fluid main-image mb-3" alt="{{ producto.nombre }}">
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="producto-info d-flex flex-column gap-3 justify-content-start">
+        {% if producto.marca %}
+        <p class="fw-semibold text-muted small text-uppercase m-0 d-flex align-items-center gap-2">
+          {{ producto.marca }}
+          {% if producto.sub_arriendo %}
+          <span class="etiqueta-subarriendo">Sub Arriendo</span>
+          {% endif %}
+        </p>
+        {% endif %}
+
+        <h2 class="text-rojo fw-bold">{{ producto.nombre }}</h2>
+
+        <a href="#contacto" class="btn btn-danger fw-bold">¡COTIZA AHORA!</a>
+
+        <div class="d-flex gap-3">
+          <a href="https://wa.me/56957094888" target="_blank">
+            <i class="fab fa-whatsapp fa-2x text-success"></i>
+          </a>
+          <a href="https://www.instagram.com/comercial_na" target="_blank">
+            <i class="fab fa-instagram fa-2x text-danger"></i>
+          </a>
+        </div>
+
+        {% if producto.ficha_tecnica %}
+        <div>
+          <p class="fw-semibold small text-muted mb-1">Documento PDF</p>
+          <a href="{{ producto.ficha_tecnica.url }}" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+            <div style="width: 48px; height: 48px;">
+              <!-- Icono SVG -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+                <g transform="translate(1.4 1.4) scale(2.91 2.91)">
+                  <path d="M78.806 62.716V20.496c0-1.214-0.473-2.356-1.332-3.216L61.526 1.332C60.667 0.473 59.525 0 58.31 0H15.742c-2.508 0-4.548 2.04-4.548 4.548V43.16v19.556C34.114 65.376 56.665 65.47 78.806 62.716z" fill="#DCDFE1"/>
+                  <path d="M11.194 62.716v11.23v11.506c0 2.508 2.04 4.548 4.548 4.548h58.517c2.508 0 4.548-2.04 4.548-4.548V62.716H11.194z" fill="#EA5440"/>
+                </g>
+              </svg>
+            </div>
+            <span class="fw-semibold">Descargar ficha técnica</span>
+          </a>
+        </div>
+        {% endif %}
+      </div> <!-- /producto-info -->
+
+    </div> <!-- /producto-wrapper -->
+
+    <!-- ====== Pestañas debajo ====== -->
+    <div class="product-tabs mt-3 w-100">
+      <ul class="nav nav-tabs product-tabs__nav" id="tabsProducto" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" id="tab-desc" data-bs-toggle="tab" data-bs-target="#pane-desc"
+                  type="button" role="tab" aria-controls="pane-desc" aria-selected="true">
+            DESCRIPCIÓN
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="tab-specs" data-bs-toggle="tab" data-bs-target="#pane-specs"
+                  type="button" role="tab" aria-controls="pane-specs" aria-selected="false">
+            ESPECIFICACIONES
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content p-3 p-md-4 bg-white border border-top-0 rounded-bottom" id="tabsProductoContent">
+        <div class="tab-pane fade show active" id="pane-desc" role="tabpanel">
+          {% if producto.descripcion %}
+            <div class="contenido-texto lead" style="line-height:1.8">
+              {{ producto.descripcion|linebreaksbr }}
+            </div>
+          {% else %}
+            <p class="text-muted m-0">Sin descripción disponible.</p>
+          {% endif %}
+        </div>
+
+        <div class="tab-pane fade" id="pane-specs" role="tabpanel">
+          {% if producto.especificaciones.all %}
+            <div class="table-responsive">
+              <table class="table align-middle mb-0 specs-table">
+                <thead>
+                  <tr>
+                    <th class="text-uppercase small fw-bold">Atributo</th>
+                    <th class="text-uppercase small fw-bold">Propiedades</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for e in producto.especificaciones.all %}
+                    <tr>
+                      <td class="fw-semibold">{{ e.atributo }}</td>
+                      <td>{{ e.valor }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="text-muted m-0">Sin especificaciones disponibles.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div> <!-- /product-tabs -->
+
+  </div>
+</section>
+
+
+  <section id="contacto" class="contacto-section py-5 bg-white">
+            <div class="container">
+              <h2 class="text-center text-rojo fw-bold mb-5 poppins-bold">CONTÁCTANOS</h2>
+          
+              <div class="row justify-content-center align-items-stretch gx-5">
+                
+                <!-- Formulario -->
+          <div class="col-12 col-lg-5 mb-4 d-flex">
+            <div class="p-4 bg-light rounded shadow-sm w-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="text-center text-rojo mb-4 poppins-semibold">¡Cotiza ahora o envía tu consulta!</h5>
+<form method="post" class="d-flex flex-column gap-3">
+  {% csrf_token %}
+
+  <!-- Nombre -->
+  <input type="text" name="{{ form.name.html_name }}" placeholder="Nombre" class="form-control" value="{{ form.name.value|default_if_none:'' }}">
+  {% if form.name.errors %}
+    <div class="text-danger small">{{ form.name.errors.0 }}</div>
+  {% endif %}
+
+  <!-- Email -->
+  <input type="email" name="{{ form.email.html_name }}" placeholder="Email" class="form-control" value="{{ form.email.value|default_if_none:'' }}">
+  {% if form.email.errors %}
+    <div class="text-danger small">{{ form.email.errors.0 }}</div>
+  {% endif %}
+
+  <!-- Asunto -->
+  <input type="text" name="{{ form.asunto.html_name }}" placeholder="Asunto" class="form-control" value="{{ form.asunto.value|default_if_none:'' }}">
+  {% if form.asunto.errors %}
+    <div class="text-danger small">{{ form.asunto.errors.0 }}</div>
+  {% endif %}
+
+  <!-- Mensaje -->
+  <textarea name="{{ form.message.html_name }}" placeholder="Mensaje" class="form-control" rows="4">{{ form.message.value|default_if_none:'' }}</textarea>
+  {% if form.message.errors %}
+    <div class="text-danger small">{{ form.message.errors.0 }}</div>
+  {% endif %}
+
+  <!-- Captcha -->
+  <div class="captcha-container">
+    {{ form.captcha }}
+    {% if form.captcha.errors %}
+      <div class="text-danger small">{{ form.captcha.errors.0 }}</div>
+    {% endif %}
+  </div>
+
+  <!-- Botón -->
+  <button type="submit" class="btn btn-enviar w-100 mt-2">Enviar</button>
+</form>
+
+
+
+                  </div>
+                </div>
+              </div>
+
+          
+                <!-- Información de contacto -->
+                <div class="col-12 col-lg-5 mb-4 d-flex">
+                  <div class="p-4 bg-light rounded shadow-sm w-100 d-flex flex-column justify-content-between">
+                    <div class="d-flex flex-column gap-3">
+                      <div class="d-flex align-items-center gap-3">
+                        <i class="contacto-icon fa-solid fa-phone fa-lg text-white bg-rojo rounded-circle p-2"></i>
+                        <div>
+                          <p class="mb-0">+56 9 5709 4888</p>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center gap-3">
+                        <i class="contacto-icon fa-solid fa-envelope fa-lg text-white bg-rojo rounded-circle p-2"></i>
+                        <p class="mb-0">contacto@comercialna.cl</p>
+                      </div>
+                      <div class="d-flex align-items-center gap-3">
+                        <i class="contacto-icon fa-solid fa-location-dot fa-lg text-white bg-rojo rounded-circle p-2"></i>
+                        <p class="mb-0">Línea Vieja, Parcela 15, Puerto Varas</p>
+                      </div>
+                    </div>
+          
+                    <!-- Mapa -->
+                    <div class="rounded overflow-hidden mt-3">
+                        <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.677026687961!2d-72.99294692322492!3d-41.337635943533854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x961826b50766d94b%3A0x2b3cb032ac8975ba!2sLinea%20Vieja%2015%2C%20Puerto%20Varas%2C%20Los%20Lagos!5e0!3m2!1ses-419!2scl!4v1743367266544!5m2!1ses-419!2scl"
+                        width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                  </div>
+                </div>
+          
+              </div>
+            </div>
+          </section>
+
+  {% include 'comunes/footer.html' %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/producto.js' %}"></script>
+</body>
+</html>

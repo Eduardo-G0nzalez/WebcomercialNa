@@ -1,0 +1,52 @@
+body.mensaje-exito {
+      background-color: #7C0E0F;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mensaje-exito main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .mensaje-exito .icon-circle {
+      background-color: #FF2124;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      margin-bottom: 1.5rem;
+    }
+
+    .mensaje-exito .icon-circle i {
+      font-size: 2rem;
+      color: white;
+    }
+
+    .mensaje-exito .btn-regresar {
+      background-color: white;
+      color: #A50F11;
+      font-weight: bold;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .mensaje-exito .btn-regresar:hover {
+      background-color: #f0f0f0;
+      color: #A50F11;
+    }
+
+    .mensaje-exito footer {
+      width: 100%;
+      margin-top: auto;
+    }
